@@ -1,0 +1,26 @@
+# Copyright © 2026 Thompson Axiomata LLC — Brent Alexander Thompson. All rights reserved.
+[project]
+name = "ontology-shacl-starter"
+version = "0.1.0"
+description = "Zero-lock-in operational ontology starter kit (BFO 2020, W3C SHACL, SPARQL, MCP)"
+readme = "README.md"
+authors = [{ name = "Brent Alexander Thompson, expert ontologist" }]
+maintainers = [{ name = "Thompson Axiomata LLC" }]
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.7",
+  "pyshacl>=0.26",
+  "rdflib>=7.0",
+]
+
+[project.urls]
+Homepage = "https://thompsonaxiomata.com/?utm_source=pypi&utm_campaign=ontology-shacl-starter"
+"Work with us" = "https://thompsonaxiomata.com/contact?service=Ontology+Development&utm_source=pypi&utm_campaign=ontology-shacl-starter"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

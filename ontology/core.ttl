@@ -1,0 +1,55 @@
+# Copyright © 2026 Thompson Axiomata LLC — Brent Alexander Thompson. All rights reserved.
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix bfo:  <http://purl.obolibrary.org/obo/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ax:   <https://thompsonaxiomata.com/ns/starter#> .
+
+<https://thompsonaxiomata.com/ns/starter>
+    a owl:Ontology ;
+    rdfs:label "Axiomata Open Operational Ontology Starter" ;
+    rdfs:comment "BFO 2020-aligned operational starter separating Continuants (Assets, Agents) from Occurrents (Inspections, Governed Actions)." ;
+    dcterms:creator "Brent Alexander Thompson, expert ontologist and founder of Thompson Axiomata LLC" ;
+    dcterms:publisher "Thompson Axiomata LLC" .
+
+# Upper alignment anchors (BFO 2020 / ISO/IEC 21838-2)
+ax:OperationalAsset a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000040 ;  # material entity (continuant)
+    rdfs:label "Operational Asset" .
+
+ax:InspectionProcess a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000015 ;  # process (occurrent)
+    rdfs:label "Inspection Process" .
+
+ax:ActionRequest a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000031 ;  # generically dependent continuant (information entity)
+    rdfs:label "Governed Action Request" .
+
+ax:assetId a owl:DatatypeProperty ;
+    rdfs:domain ax:OperationalAsset ;
+    rdfs:range xsd:string .
+
+ax:riskScore a owl:DatatypeProperty ;
+    rdfs:domain ax:ActionRequest ;
+    rdfs:range xsd:decimal .
+
+ax:targetsAsset a owl:ObjectProperty ;
+    rdfs:domain ax:ActionRequest ;
+    rdfs:range ax:OperationalAsset .
+
+ax:approvedBy a owl:DatatypeProperty ;
+    rdfs:domain ax:ActionRequest ;
+    rdfs:range xsd:string .
+
+ax:evidenceUri a owl:DatatypeProperty ;
+    rdfs:domain ax:ActionRequest ;
+    rdfs:range xsd:anyURI .
+
+# Sample seed asset
+ax:Substation_TX_04 a ax:OperationalAsset ;
+    ax:assetId "TX-04" ;
+    rdfs:label "Substation Transformer TX-04" ;
+    prov:wasAttributedTo "Grid Operations Registry" .

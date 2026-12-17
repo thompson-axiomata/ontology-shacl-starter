@@ -1,0 +1,37 @@
+# Copyright © 2026 Thompson Axiomata LLC — Brent Alexander Thompson. All rights reserved.
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ax:   <https://thompsonaxiomata.com/ns/starter#> .
+
+# Closed-world SHACL gate: every AI-proposed ActionRequest must conform before graph mutation.
+ax:ActionRequestGateShape
+    a sh:NodeShape ;
+    sh:targetClass ax:ActionRequest ;
+    sh:property [
+        sh:path ax:targetsAsset ;
+        sh:class ax:OperationalAsset ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every ActionRequest must target exactly one registered OperationalAsset." ;
+    ] ;
+    sh:property [
+        sh:path ax:riskScore ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+        sh:minCount 1 ;
+        sh:message "riskScore must be a decimal between 0.0 and 1.0." ;
+    ] ;
+    sh:property [
+        sh:path ax:approvedBy ;
+        sh:datatype xsd:string ;
+        sh:minLength 3 ;
+        sh:minCount 1 ;
+        sh:message "A named human approver (approvedBy) is required before execution." ;
+    ] ;
+    sh:property [
+        sh:path ax:evidenceUri ;
+        sh:datatype xsd:anyURI ;
+        sh:minCount 1 ;
+        sh:message "Every governed action must cite a verifiable evidenceUri." ;
+    ] .
