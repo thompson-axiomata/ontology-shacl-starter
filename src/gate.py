@@ -29,7 +29,7 @@ def validate_candidate_turtle(candidate_ttl: str) -> GateResult:
     conforms, results_graph, _ = validate(
         data_graph,
         shacl_graph=shapes_graph,
-        inference="rdfs",
+        inference="none",  # RDFS range inference would register any target as an asset
         abort_on_first=False,
     )
     violations: list[str] = []
