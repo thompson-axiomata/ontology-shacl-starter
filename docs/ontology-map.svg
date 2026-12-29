@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 606" role="img" aria-label="Map of Operational Ontology Starter" font-family="Roboto, Segoe UI, Helvetica, Arial, sans-serif">
+<!-- Map drawn by Thompson Axiomata LLC — Brent Alexander Thompson -->
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#71818c"/></marker></defs>
+<rect width="1200" height="606" fill="#f7f9fc"/><rect width="1200" height="120" fill="#101920"/>
+<text x="40" y="58" font-size="32" font-weight="700" fill="#fff">Operational Ontology Starter</text><text x="40" y="90" font-size="16" fill="#a7bac7">Governed AI actions on BFO 2020 · Thompson Axiomata LLC</text><g transform="translate(1096 28)"><path fill="#54d1c9" d="M32 5 2 56.96 32 39.64Z"/><path fill="#d8efeb" d="M32 5 62 56.96 32 39.64Z"/><path fill="#6fa8bd" d="M2 56.96 62 56.96 32 39.64Z"/></g>
+<text x="40" y="182" font-size="34" fill="#008881" font-weight="700">3</text>
+<text x="40" y="206" font-size="15" fill="#4c5d69" >classes</text>
+<text x="210" y="182" font-size="34" fill="#008881" font-weight="700">1</text>
+<text x="210" y="206" font-size="15" fill="#4c5d69" >relation</text>
+<text x="380" y="182" font-size="34" fill="#008881" font-weight="700">4</text>
+<text x="380" y="206" font-size="15" fill="#4c5d69" >attributes</text>
+<rect x="40.0" y="242" width="360.0" height="188" rx="14" fill="#fff" stroke="#dce3eb"/><rect x="40.0" y="260" width="5" height="40" rx="2" fill="#008881"/>
+<text x="60.0" y="278" font-size="18" fill="#008881" font-weight="700">Governed Action Request</text>
+<text x="60.0" y="300" font-size="13" fill="#4c5d69" >a kind of generically dependent continuant</text>
+<text x="60.0" y="328" font-size="14" fill="#19242d" >approved by</text>
+<text x="60.0" y="350" font-size="14" fill="#19242d" >evidence uri</text>
+<text x="60.0" y="372" font-size="14" fill="#19242d" >risk score</text>
+<rect x="420.0" y="242" width="360.0" height="188" rx="14" fill="#fff" stroke="#dce3eb"/><rect x="420.0" y="260" width="5" height="40" rx="2" fill="#23617a"/>
+<text x="440.0" y="278" font-size="18" fill="#23617a" font-weight="700">Inspection Process</text>
+<text x="440.0" y="300" font-size="13" fill="#4c5d69" >a kind of process</text>
+<rect x="800.0" y="242" width="360.0" height="188" rx="14" fill="#fff" stroke="#dce3eb"/><rect x="800.0" y="260" width="5" height="40" rx="2" fill="#0c2946"/>
+<text x="820.0" y="278" font-size="18" fill="#0c2946" font-weight="700">Operational Asset</text>
+<text x="820.0" y="300" font-size="13" fill="#4c5d69" >a kind of material entity</text>
+<text x="820.0" y="328" font-size="14" fill="#19242d" >asset id</text>
+<text x="40" y="470" font-size="18" fill="#0c2946" font-weight="700">How things connect</text>
+<rect x="40" y="488" width="340" height="34" rx="17" fill="#d8efeb"/>
+<text x="210" y="510" font-size="14" fill="#00504e" text-anchor="middle">Governed Action Request</text>
+<rect x="820" y="488" width="340" height="34" rx="17" fill="#d8efeb"/>
+<text x="990" y="510" font-size="14" fill="#00504e" text-anchor="middle">Operational Asset</text>
+<path d="M390 505H806" stroke="#71818c" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="536.6" y="492" width="122.8" height="26" fill="#f7f9fc"/>
+<text x="598" y="510" font-size="14" fill="#4c5d69" text-anchor="middle">targets asset</text>
+<text x="40" y="580" font-size="14" fill="#4c5d69">Map by Brent Alexander Thompson · Thompson Axiomata LLC · thompsonaxiomata.com/atlas</text>
+</svg>

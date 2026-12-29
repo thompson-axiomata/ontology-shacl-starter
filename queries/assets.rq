@@ -1,0 +1,6 @@
+# Thompson Axiomata LLC — Brent Alexander Thompson
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX ax: <https://thompsonaxiomata.com/ns/starter#>
+SELECT ?id ?label WHERE {
+  ?asset a ax:OperationalAsset ; ax:assetId ?id ; rdfs:label ?label .
+} ORDER BY ?id
