@@ -1,34 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 606" role="img" aria-label="Map of Operational Ontology Starter" font-family="Roboto, Segoe UI, Helvetica, Arial, sans-serif">
-<!-- Map drawn by Thompson Axiomata LLC — Brent Alexander Thompson -->
-<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#71818c"/></marker></defs>
-<rect width="1200" height="606" fill="#f7f9fc"/><rect width="1200" height="120" fill="#101920"/>
-<text x="40" y="58" font-size="32" font-weight="700" fill="#fff">Operational Ontology Starter</text><text x="40" y="90" font-size="16" fill="#a7bac7">Governed AI actions on BFO 2020 · Thompson Axiomata LLC</text><g transform="translate(1096 28)"><path fill="#54d1c9" d="M32 5 2 56.96 32 39.64Z"/><path fill="#d8efeb" d="M32 5 62 56.96 32 39.64Z"/><path fill="#6fa8bd" d="M2 56.96 62 56.96 32 39.64Z"/></g>
-<text x="40" y="182" font-size="34" fill="#008881" font-weight="700">3</text>
-<text x="40" y="206" font-size="15" fill="#4c5d69" >classes</text>
-<text x="210" y="182" font-size="34" fill="#008881" font-weight="700">1</text>
-<text x="210" y="206" font-size="15" fill="#4c5d69" >relation</text>
-<text x="380" y="182" font-size="34" fill="#008881" font-weight="700">4</text>
-<text x="380" y="206" font-size="15" fill="#4c5d69" >attributes</text>
-<rect x="40.0" y="242" width="360.0" height="188" rx="14" fill="#fff" stroke="#dce3eb"/><rect x="40.0" y="260" width="5" height="40" rx="2" fill="#008881"/>
-<text x="60.0" y="278" font-size="18" fill="#008881" font-weight="700">Governed Action Request</text>
-<text x="60.0" y="300" font-size="13" fill="#4c5d69" >a kind of generically dependent continuant</text>
-<text x="60.0" y="328" font-size="14" fill="#19242d" >approved by</text>
-<text x="60.0" y="350" font-size="14" fill="#19242d" >evidence uri</text>
-<text x="60.0" y="372" font-size="14" fill="#19242d" >risk score</text>
-<rect x="420.0" y="242" width="360.0" height="188" rx="14" fill="#fff" stroke="#dce3eb"/><rect x="420.0" y="260" width="5" height="40" rx="2" fill="#23617a"/>
-<text x="440.0" y="278" font-size="18" fill="#23617a" font-weight="700">Inspection Process</text>
-<text x="440.0" y="300" font-size="13" fill="#4c5d69" >a kind of process</text>
-<rect x="800.0" y="242" width="360.0" height="188" rx="14" fill="#fff" stroke="#dce3eb"/><rect x="800.0" y="260" width="5" height="40" rx="2" fill="#0c2946"/>
-<text x="820.0" y="278" font-size="18" fill="#0c2946" font-weight="700">Operational Asset</text>
-<text x="820.0" y="300" font-size="13" fill="#4c5d69" >a kind of material entity</text>
-<text x="820.0" y="328" font-size="14" fill="#19242d" >asset id</text>
-<text x="40" y="470" font-size="18" fill="#0c2946" font-weight="700">How things connect</text>
-<rect x="40" y="488" width="340" height="34" rx="17" fill="#d8efeb"/>
-<text x="210" y="510" font-size="14" fill="#00504e" text-anchor="middle">Governed Action Request</text>
-<rect x="820" y="488" width="340" height="34" rx="17" fill="#d8efeb"/>
-<text x="990" y="510" font-size="14" fill="#00504e" text-anchor="middle">Operational Asset</text>
-<path d="M390 505H806" stroke="#71818c" stroke-width="1.5" marker-end="url(#a)"/>
-<rect x="536.6" y="492" width="122.8" height="26" fill="#f7f9fc"/>
-<text x="598" y="510" font-size="14" fill="#4c5d69" text-anchor="middle">targets asset</text>
-<text x="40" y="580" font-size="14" fill="#4c5d69">Map by Brent Alexander Thompson · Thompson Axiomata LLC · thompsonaxiomata.com/atlas</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1758 675" role="img" aria-labelledby="t d" font-family="Roboto, Segoe UI, Helvetica, Arial, sans-serif">
+<!-- Thompson Axiomata LLC — Brent Alexander Thompson -->
+<title id="t">Operational Ontology Starter architecture</title>
+<desc id="d">Top level: Continuants, Occurrents; Operations: Operational Asset, Inspection Process, Governed Action Request</desc>
+<defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#0c2946"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#b45f2a"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="46" y="66" font-size="34" font-weight="700" fill="#0c2946">Operational Ontology Starter</text>
+<text x="46" y="98" font-size="17" fill="#4c5d69">Governed AI actions on assets, built on BFO 2020</text>
+<text x="46" y="126" font-size="14" fill="#008881" font-weight="700">3 classes on BFO 2020 · 5 properties · checked by SHACL</text>
+<g transform="translate(1648.0 36)"><path fill="#008881" d="M32 5 2 56.96 32 39.64Z"/><path fill="#0c2946" d="M32 5 62 56.96 32 39.64Z"/><path fill="#23617a" d="M2 56.96 62 56.96 32 39.64Z"/></g>
+<rect x="24" y="176.0" width="1710.0" height="152.0" rx="16" fill="#e8edf3"/><rect x="24" y="176.0" width="6" height="152.0" rx="3" fill="#0c2946"/>
+<text x="46.0" y="210.0" font-size="18" fill="#0c2946" font-weight="700">Top level</text>
+<text x="46.0" y="233.0" font-size="13" fill="#4c5d69" font-weight="400">Basic Formal Ontology,</text>
+<text x="46.0" y="251.0" font-size="13" fill="#4c5d69" font-weight="400">ISO/IEC 21838-2</text>
+<rect x="24" y="409.0" width="1710.0" height="152.0" rx="16" fill="#e6f0f4"/><rect x="24" y="409.0" width="6" height="152.0" rx="3" fill="#23617a"/>
+<text x="46.0" y="443.0" font-size="18" fill="#23617a" font-weight="700">Operations</text>
+<text x="46.0" y="466.0" font-size="13" fill="#4c5d69" font-weight="400">Assets, work and governed</text>
+<text x="46.0" y="484.0" font-size="13" fill="#4c5d69" font-weight="400">decisions</text>
+<path d="M616.0 429.0L616.0 407.8Q616.0 398.8 625.0 398.8L782.0 398.8Q791.0 398.8 791.0 389.8L791.0 308.0" fill="none" stroke-width="2" stroke="#0c2946" marker-end="url(#s)"/>
+<path d="M1366.0 429.0L1366.0 347.2Q1366.0 338.2 1357.0 338.2L1202.0 338.2Q1193.0 338.2 1193.0 329.2L1193.0 308.0" fill="none" stroke-width="2" stroke="#0c2946" marker-end="url(#s)"/>
+<path d="M1018.0 429.0L1018.0 407.8Q1018.0 398.8 1009.0 398.8L800.0 398.8Q791.0 398.8 791.0 389.8L791.0 308.0" fill="none" stroke-width="2" stroke="#0c2946" marker-end="url(#s)"/>
+<path d="M1157.0 308.0L1157.0 359.5Q1157.0 368.5 1148.0 368.5L836.0 368.5Q827.0 368.5 827.0 359.5L827.0 308.0" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="6"/>
+<path d="M1157.0 308.0L1157.0 359.5Q1157.0 368.5 1148.0 368.5L836.0 368.5Q827.0 368.5 827.0 359.5L827.0 308.0" fill="none" stroke-width="2" stroke="#b45f2a" stroke-dasharray="7 4" marker-end="url(#r)"/>
+<path d="M982.0 429.0L982.0 347.2Q982.0 338.2 973.0 338.2L661.0 338.2Q652.0 338.2 652.0 347.2L652.0 429.0" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="6"/>
+<path d="M982.0 429.0L982.0 347.2Q982.0 338.2 973.0 338.2L661.0 338.2Q652.0 338.2 652.0 347.2L652.0 429.0" fill="none" stroke-width="2" stroke="#b45f2a" stroke-dasharray="7 4" marker-end="url(#r)"/>
+<rect x="953.0" y="357.5" width="78.1" height="22" rx="11" fill="#fff" stroke="#e6cdb8"/>
+<text x="992.0" y="373.0" font-size="13" fill="#8a4315" text-anchor="middle">occurs in</text>
+<rect x="764.1" y="327.2" width="105.7" height="22" rx="11" fill="#fff" stroke="#e6cdb8"/>
+<text x="817.0" y="342.8" font-size="13" fill="#8a4315" text-anchor="middle">targets asset</text>
+<rect x="691.0" y="196.0" width="236" height="112" rx="10" fill="#fff" stroke="#0c2946" stroke-width="1.4"/><path d="M691.0 206.0a10 10 0 0 1 10-10h216a10 10 0 0 1 10 10v24h-236z" fill="#0c2946"/>
+<text x="703.0" y="219.0" font-size="15" fill="#fff" font-weight="700">Continuants</text>
+<text x="915.0" y="219.0" font-size="13" fill="#fff" text-anchor="end" fill-opacity=".85">25</text>
+<text x="703.0" y="250.0" font-size="13.5" fill="#19242d" >independent continuant</text>
+<text x="703.0" y="271.0" font-size="13.5" fill="#19242d" >specifically dependent continuant</text>
+<text x="703.0" y="292.0" font-size="13.5" fill="#19242d" >generically dependent continuant</text>
+<rect x="1057.0" y="196.0" width="236" height="112" rx="10" fill="#fff" stroke="#0c2946" stroke-width="1.4"/><path d="M1057.0 206.0a10 10 0 0 1 10-10h216a10 10 0 0 1 10 10v24h-236z" fill="#0c2946"/>
+<text x="1069.0" y="219.0" font-size="15" fill="#fff" font-weight="700">Occurrents</text>
+<text x="1281.0" y="219.0" font-size="13" fill="#fff" text-anchor="end" fill-opacity=".85">10</text>
+<text x="1069.0" y="250.0" font-size="13.5" fill="#19242d" >process</text>
+<text x="1069.0" y="271.0" font-size="13.5" fill="#19242d" >process boundary</text>
+<text x="1069.0" y="292.0" font-size="13.5" fill="#19242d" >temporal region</text>
+<rect x="508.0" y="429.0" width="236" height="112" rx="10" fill="#fff" stroke="#23617a" stroke-width="1.4"/><path d="M508.0 439.0a10 10 0 0 1 10-10h216a10 10 0 0 1 10 10v24h-236z" fill="#23617a"/>
+<text x="520.0" y="452.0" font-size="15" fill="#fff" font-weight="700">Operational Asset</text>
+<text x="732.0" y="452.0" font-size="13" fill="#fff" text-anchor="end" fill-opacity=".85">1</text>
+<text x="520.0" y="483.0" font-size="13.5" fill="#19242d" >Substation Transformer TX-04</text>
+<rect x="1240.0" y="429.0" width="236" height="112" rx="10" fill="#fff" stroke="#23617a" stroke-width="1.4"/><path d="M1240.0 439.0a10 10 0 0 1 10-10h216a10 10 0 0 1 10 10v24h-236z" fill="#23617a"/>
+<text x="1252.0" y="452.0" font-size="15" fill="#fff" font-weight="700">Inspection Process</text>
+<text x="1464.0" y="452.0" font-size="13" fill="#fff" text-anchor="end" fill-opacity=".85">1</text>
+<rect x="874.0" y="429.0" width="236" height="112" rx="10" fill="#fff" stroke="#23617a" stroke-width="1.4"/><path d="M874.0 439.0a10 10 0 0 1 10-10h216a10 10 0 0 1 10 10v24h-236z" fill="#23617a"/>
+<text x="886.0" y="452.0" font-size="15" fill="#fff" font-weight="700">Governed Action Request</text>
+<text x="1098.0" y="452.0" font-size="13" fill="#fff" text-anchor="end" fill-opacity=".85">1</text>
+<text x="886.0" y="483.0" font-size="13.5" fill="#19242d" >approved by</text>
+<text x="886.0" y="504.0" font-size="13.5" fill="#19242d" >evidence uri</text>
+<text x="886.0" y="525.0" font-size="13.5" fill="#19242d" >risk score</text>
+<text x="46.0" y="599.0" font-size="13" fill="#19242d" font-weight="700">How to read it</text>
+<path d="M156 595.0h44" stroke="#0c2946" stroke-width="2" marker-end="url(#s)"/>
+<text x="210.0" y="599.0" font-size="13" fill="#4c5d69" >specializes</text>
+<path d="M298 595.0h44" stroke="#b45f2a" stroke-dasharray="7 4" stroke-width="2" marker-end="url(#r)"/>
+<text x="352.0" y="599.0" font-size="13" fill="#4c5d69" >strongest relations between modules</text>
+<text x="588.0" y="599.0" font-size="13" fill="#4c5d69" >Numbers count classes. Names are the main classes or attributes inside.</text>
+<path d="M24 619.0h1710.0" stroke="#dce3eb"/>
+<text x="46.0" y="647.0" font-size="13" fill="#4c5d69" >Source: ontology/core.ttl</text>
+<text x="1712.0" y="647.0" font-size="13" fill="#4c5d69" text-anchor="end">Figure by Brent Alexander Thompson · Thompson Axiomata LLC · thompsonaxiomata.com/atlas</text>
 </svg>

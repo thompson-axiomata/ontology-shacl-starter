@@ -17,13 +17,9 @@ It is built entirely on open standards (**BFO 2020 / ISO/IEC 21838-2**, **OWL 2*
 
 ## What's in the ontology
 
-<p align="center"><img src="docs/ontology-map.svg" width="860" alt="Map of the ontology: governed action requests, inspection processes and operational assets, with their attributes and BFO parents"></p>
+<p align="center"><img src="docs/ontology-map.svg" width="860" alt="Ontology architecture: BFO continuants and occurrents at the top, with operational assets, inspection processes and governed action requests built on them"></p>
 
-[Explore it in WebVOWL](https://webvowl.thompsonaxiomata.com/#axiomata-starter) · [Atlas record](https://thompsonaxiomata.com/atlas/record/starter/?utm_source=github&utm_medium=readme&utm_campaign=ontology-shacl-starter). Draw the same map for your own ontology:
-
-```bash
-uv run python -m src.ontology_map your-ontology.ttl --title "Your ontology" --out map.svg
-```
+[Explore it in WebVOWL](https://webvowl.thompsonaxiomata.com/#axiomata-starter) · [Atlas record](https://thompsonaxiomata.com/atlas/record/starter/?utm_source=github&utm_medium=readme&utm_campaign=ontology-shacl-starter).
 
 ## How it works
 
@@ -70,7 +66,6 @@ go run ./go/main.go examples/*.ttl
 | `src/mcp_server.py` | MCP tool handlers: read-only `tool_list_assets`, gated `tool_propose_action` |
 | `src/demo.py` | The demo shown at the top of this page |
 | `tests/test_gate.py` | Proves valid writes pass and unsafe writes are quarantined |
-| `src/ontology_map.py` | Draws a one-page map of any ontology |
 | `queries/`, `examples/` | Shared SPARQL queries and sample requests |
 | `rust/`, `go/` | Ports of the gate on Oxigraph |
 | `docs/ARCHITECTURE.md` | Mermaid diagrams of the read path, write path and ontology |
