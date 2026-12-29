@@ -1,0 +1,30 @@
+# Thompson Axiomata LLC — Brent Alexander Thompson
+# The rules in shapes/action_gate.ttl as SPARQL, for stores without SHACL. Run proposal.rq first. No rows means the request passes.
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX ax: <https://thompsonaxiomata.com/ns/starter#>
+SELECT DISTINCT ?message WHERE {
+  ?r a ax:ActionRequest .
+  BIND(EXISTS { ?r ax:targetsAsset ?t } AS ?hasTarget)
+  BIND(EXISTS { ?r ax:targetsAsset ?t1, ?t2 FILTER(?t1 != ?t2) } AS ?twoTargets)
+  BIND(EXISTS { ?r ax:targetsAsset ?t3 FILTER NOT EXISTS { ?t3 a/rdfs:subClassOf* ax:OperationalAsset } } AS ?unknownTarget)
+  BIND(EXISTS { ?r ax:riskScore ?s } AS ?hasRisk)
+  BIND(EXISTS { ?r ax:riskScore ?s1 FILTER(!COALESCE(datatype(?s1) = xsd:decimal && ?s1 >= 0.0 && ?s1 <= 1.0, false)) } AS ?badRisk)
+  BIND(EXISTS { ?r ax:approvedBy ?a } AS ?hasApprover)
+  BIND(EXISTS { ?r ax:approvedBy ?a1 FILTER(!COALESCE(datatype(?a1) = xsd:string && STRLEN(?a1) >= 3, false)) } AS ?badApprover)
+  BIND(EXISTS { ?r ax:evidenceUri ?e } AS ?hasEvidence)
+  BIND(EXISTS { ?r ax:evidenceUri ?e1 FILTER(!COALESCE(datatype(?e1) = xsd:anyURI, false)) } AS ?badEvidence)
+  BIND(EXISTS { ?r a ?other FILTER(?other != ax:ActionRequest) } AS ?notNew)
+  VALUES (?rule ?message) {
+    (1 "Every ActionRequest must target exactly one registered OperationalAsset.")
+    (2 "riskScore must be a decimal between 0.0 and 1.0.")
+    (3 "A named human approver (approvedBy) is required before execution.")
+    (4 "Every governed action must cite a verifiable evidenceUri.")
+    (5 "A proposal may only contain new ActionRequests.")
+  }
+  FILTER((?rule = 1 && (!?hasTarget || ?twoTargets || ?unknownTarget)) ||
+         (?rule = 2 && (!?hasRisk || ?badRisk)) ||
+         (?rule = 3 && (!?hasApprover || ?badApprover)) ||
+         (?rule = 4 && (!?hasEvidence || ?badEvidence)) ||
+         (?rule = 5 && ?notNew))
+} ORDER BY ?message

@@ -3,7 +3,7 @@
 
 # Ontology + SHACL + MCP Starter
 
-<p align="center"><b>by <a href="https://thompsonaxiomata.com/about?utm_source=github&utm_medium=readme&utm_campaign=ontology-shacl-starter">Brent Alexander Thompson</a> · <a href="https://thompsonaxiomata.com/?utm_source=github&utm_medium=readme&utm_campaign=ontology-shacl-starter">Thompson Axiomata LLC</a></b><br><a href="https://thompsonaxiomata.com/services?utm_source=github&utm_medium=readme&utm_campaign=ontology-shacl-starter">Services</a> · <a href="https://thompsonaxiomata.com/offerings/?utm_source=github&utm_medium=readme&utm_campaign=ontology-shacl-starter">Offerings</a> · <a href="https://learn.thompsonaxiomata.com/?utm_source=github&utm_medium=readme&utm_campaign=ontology-shacl-starter">Learn</a> · <a href="https://demo.thompsonaxiomata.com/?utm_source=github&utm_medium=readme&utm_campaign=ontology-shacl-starter">Demos</a> · <a href="https://thompsonaxiomata.com/contact?service=Ontology+Development&utm_source=github&utm_medium=readme&utm_campaign=ontology-shacl-starter">Book a call</a></p>
+<p align="center"><b>by <a href="https://thompsonaxiomata.com/about?utm_source=github&utm_medium=readme&utm_campaign=ontology-shacl-starter">Brent Alexander Thompson</a> · <a href="https://thompsonaxiomata.com/?utm_source=github&utm_medium=readme&utm_campaign=ontology-shacl-starter">Thompson Axiomata LLC</a></b><br><a href="https://thompsonaxiomata.com/services?utm_source=github&utm_medium=readme&utm_campaign=ontology-shacl-starter">Services</a> · <a href="https://thompsonaxiomata.com/offerings/?utm_source=github&utm_medium=readme&utm_campaign=ontology-shacl-starter">Offerings</a> · <a href="https://learn.thompsonaxiomata.com/?utm_source=github&utm_medium=readme&utm_campaign=ontology-shacl-starter">Learn</a> · <a href="https://demo.thompsonaxiomata.com/?utm_source=github&utm_medium=readme&utm_campaign=ontology-shacl-starter">Demos</a> · <a href="https://thompsonaxiomata.com/atlas/?utm_source=github&utm_medium=readme&utm_campaign=ontology-shacl-starter">Ontology Atlas</a> · <a href="https://thompsonaxiomata.com/contact?service=Ontology+Development&utm_source=github&utm_medium=readme&utm_campaign=ontology-shacl-starter">Book a call</a></p>
 
 **Let AI agents read your operational knowledge graph freely, and stop every unsafe write before it lands.**
 
@@ -14,6 +14,12 @@
 AI agents are useful only when they can act on real operational data, and dangerous when nothing checks what they write. This starter puts a deterministic, standards-based gate between the agent and the graph: every proposed change is validated against closed-world W3C SHACL shapes, and anything without a named human approver, a valid risk score or cited evidence is rejected with a message a person can read.
 
 It is built entirely on open standards (**BFO 2020 / ISO/IEC 21838-2**, **OWL 2**, **W3C SHACL**, **SPARQL 1.1**, **Model Context Protocol**), so the ontology and rules are plain-text Turtle files in Git that work with Oxigraph, GraphDB, Stardog, Apache Jena, Amazon Neptune or local `rdflib`. No platform licence fees, no lock-in.
+
+## What's in the ontology
+
+<p align="center"><img src="docs/ontology-map.svg" width="860" alt="Ontology architecture: BFO continuants and occurrents at the top, with operational assets, inspection processes and governed action requests built on them"></p>
+
+[Explore it in WebVOWL](https://webvowl.thompsonaxiomata.com/#axiomata-starter) · [Atlas record](https://thompsonaxiomata.com/atlas/record/starter/?utm_source=github&utm_medium=readme&utm_campaign=ontology-shacl-starter).
 
 ## How it works
 
@@ -43,8 +49,23 @@ Component, sequence and class diagrams: **[docs/ARCHITECTURE.md](docs/ARCHITECTU
 ```bash
 uv sync
 uv run python -m src.demo     # the run shown above
-uv run pytest                 # 5 regression tests
+uv run pytest                 # regression tests
 ```
+
+## Use it from Rust or Go
+
+Both check action requests with [Oxigraph](https://github.com/oxigraph/oxigraph) and the same two queries. Run them from the repository root.
+
+```bash
+# Rust: the store is embedded, nothing else to run
+cargo run --manifest-path rust/Cargo.toml -- examples/*.ttl
+
+# Go: standard library only, talks to an Oxigraph server
+docker run --rm -d -p 7878:7878 ghcr.io/oxigraph/oxigraph serve --bind 0.0.0.0:7878
+go run ./go/main.go examples/*.ttl
+```
+
+`queries/proposal.rq` rejects a request that tries to register its own asset. `queries/gate.rq` restates the SHACL shapes in SPARQL. If you change one, change the other; the tests compare them.
 
 ## What's inside
 
@@ -56,6 +77,8 @@ uv run pytest                 # 5 regression tests
 | `src/mcp_server.py` | MCP tool handlers: read-only `tool_list_assets`, gated `tool_propose_action` |
 | `src/demo.py` | The demo shown at the top of this page |
 | `tests/test_gate.py` | Proves valid writes pass and unsafe writes are quarantined |
+| `queries/`, `examples/` | Shared SPARQL queries and sample requests |
+| `rust/`, `go/` | Ports of the gate on Oxigraph |
 | `docs/ARCHITECTURE.md` | Mermaid diagrams of the read path, write path and ontology |
 
 To serve the tools to an agent, register the two functions in `src/mcp_server.py` with any MCP runtime (for example `FastMCP` from the official `mcp` package).

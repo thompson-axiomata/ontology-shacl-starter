@@ -1,0 +1,10 @@
+# Thompson Axiomata LLC — Brent Alexander Thompson
+# Run on the proposal alone, before the ontology is added. It may only describe ActionRequests,
+# so it cannot register its own asset. No rows means it passes.
+PREFIX ax: <https://thompsonaxiomata.com/ns/starter#>
+SELECT ?message WHERE {
+  FILTER(NOT EXISTS { ?r a ax:ActionRequest }
+         || EXISTS { ?s ?p ?o FILTER NOT EXISTS { ?s a ax:ActionRequest } }
+         || EXISTS { ?s2 a ?type FILTER(?type != ax:ActionRequest) })
+  BIND("A proposal may only contain new ActionRequests." AS ?message)
+}

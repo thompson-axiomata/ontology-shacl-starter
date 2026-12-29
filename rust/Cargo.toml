@@ -1,0 +1,10 @@
+# Thompson Axiomata LLC — Brent Alexander Thompson
+[package]
+name = "ontology-gate"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Brent Alexander Thompson, Thompson Axiomata LLC"]
+
+[dependencies]
+oxigraph = { version = "0.5", default-features = false } # in memory, no RocksDB build
