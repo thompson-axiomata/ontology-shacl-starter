@@ -1,11 +1,13 @@
-# Copyright © 2026 Thompson Axiomata LLC — Brent Alexander Thompson. All rights reserved.
+# Copyright © 2026 Thompson Axiomata LLC — Brent Alexander Thompson. MIT License.
 """Deterministic SHACL validation gate and SPARQL query helper."""
 from __future__ import annotations
 
 from pathlib import Path
 from pydantic import BaseModel, Field
 from pyshacl import validate
-from rdflib import Graph
+from rdflib import RDF, Graph, Namespace
+
+AX = Namespace("https://thompsonaxiomata.com/ns/starter#")
 
 KIT_ROOT = Path(__file__).resolve().parent.parent
 ONTOLOGY_PATH = KIT_ROOT / "ontology" / "core.ttl"
@@ -19,9 +21,15 @@ class GateResult(BaseModel):
 
 def validate_candidate_turtle(candidate_ttl: str) -> GateResult:
     """Validate candidate RDF Turtle against core.ttl + action_gate.ttl before any write."""
-    data_graph = Graph()
-    data_graph.parse(ONTOLOGY_PATH, format="turtle")
-    data_graph.parse(data=candidate_ttl, format="turtle")
+    candidate = Graph().parse(data=candidate_ttl, format="turtle")
+    # A proposal may only describe ActionRequests. It cannot register its own asset or edit the ontology.
+    requests = set(candidate.subjects(RDF.type, AX.ActionRequest))
+    registered = Graph().parse(ONTOLOGY_PATH, format="turtle")
+    if (not requests or set(candidate.subjects()) != requests
+            or set(candidate.objects(None, RDF.type)) != {AX.ActionRequest}
+            or requests & set(registered.subjects())):
+        return GateResult(conforms=False, violations=["A proposal may only contain new ActionRequests."])
+    data_graph = registered + candidate
 
     shapes_graph = Graph()
     shapes_graph.parse(SHAPES_PATH, format="turtle")
@@ -29,7 +37,7 @@ def validate_candidate_turtle(candidate_ttl: str) -> GateResult:
     conforms, results_graph, _ = validate(
         data_graph,
         shacl_graph=shapes_graph,
-        inference="rdfs",
+        inference="none",  # RDFS would type any target as an OperationalAsset through rdfs:range
         abort_on_first=False,
     )
     violations: list[str] = []
