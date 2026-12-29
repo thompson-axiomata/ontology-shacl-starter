@@ -1,4 +1,4 @@
-# Copyright © 2026 Thompson Axiomata LLC — Brent Alexander Thompson. All rights reserved.
+# Copyright © 2026 Thompson Axiomata LLC — Brent Alexander Thompson. MIT License.
 [project]
 name = "ontology-shacl-starter"
 version = "0.1.0"

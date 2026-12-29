@@ -36,7 +36,10 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
     for file in env::args().skip(1) {
         // Each request gets its own store, so a rejected one never reaches your graph.
-        let messages = rows(&load(&["ontology/core.ttl", &file])?, "queries/gate.rq")?;
+        let mut messages = rows(&load(&[&file])?, "queries/proposal.rq")?;
+        if messages.is_empty() {
+            messages = rows(&load(&["ontology/core.ttl", &file])?, "queries/gate.rq")?;
+        }
         println!("{file}: {}", if messages.is_empty() { "ACCEPTED" } else { "QUARANTINED" });
         for message in messages {
             println!("  - {message}");

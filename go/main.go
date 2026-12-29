@@ -83,6 +83,9 @@ func check(file string) ([][]string, error) {
 	}
 	// The request sits in its own graph and is removed after the check.
 	defer send("DELETE", "/store?graph="+url.QueryEscape(candidate), "", nil)
+	if messages, err := rows("queries/proposal.rq", candidate); err != nil || len(messages) > 0 {
+		return messages, err
+	}
 	return rows("queries/gate.rq", core, candidate)
 }
 

@@ -1,4 +1,4 @@
-# Copyright © 2026 Thompson Axiomata LLC — Brent Alexander Thompson. All rights reserved.
+# Copyright © 2026 Thompson Axiomata LLC — Brent Alexander Thompson. MIT License.
 """Two-minute demo: read the graph, then send one good and one bad AI action through the SHACL gate.
 
 Run with: uv run python -m src.demo

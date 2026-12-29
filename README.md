@@ -1,4 +1,4 @@
-<!-- Copyright © 2026 Thompson Axiomata LLC — Brent Alexander Thompson. All rights reserved. -->
+<!-- Copyright © 2026 Thompson Axiomata LLC — Brent Alexander Thompson. MIT License. -->
 <p align="center"><img src=".github/brand-mark.svg" width="72" alt="Thompson Axiomata"></p>
 
 # Ontology + SHACL + MCP Starter
@@ -33,6 +33,17 @@ Component, sequence and class diagrams: **[docs/ARCHITECTURE.md](docs/ARCHITECTU
 
 > **Thompson Axiomata LLC** builds this kind of system for clients. Want a production ontology, SHACL guardrails for your AI agents, or a knowledge graph proof of concept? [Talk to Brent Alexander Thompson](https://thompsonaxiomata.com/contact?service=Ontology+Development&utm_source=github&utm_medium=readme&utm_campaign=ontology-shacl-starter).
 
+## Ontology documentation
+
+<p align="center"><a href="https://thompson-axiomata.github.io/ontology-shacl-starter/"><img src="https://raw.githubusercontent.com/thompson-axiomata/ontology-shacl-starter/axiomata-docs/webvowl.png" width="860" alt="WebVOWL graph of Axiomata Open Operational Ontology Starter, vocabulary"></a></p>
+
+| | |
+|---|---|
+| **Documentation** | [Term reference with embedded WebVOWL](https://thompson-axiomata.github.io/ontology-shacl-starter/) · 3 classes, 5 properties |
+| **Persistent IRI** | <https://thompsonaxiomata.com/ns/starter> (Thompson Axiomata namespace) |
+| **Atlas record** | <https://thompsonaxiomata.com/atlas/record/starter/> |
+| **License** | [MIT](https://github.com/thompson-axiomata/ontology-shacl-starter/blob/HEAD/LICENSE) |
+
 ## Quickstart (60 seconds)
 
 ```bash
@@ -54,7 +65,7 @@ docker run --rm -d -p 7878:7878 ghcr.io/oxigraph/oxigraph serve --bind 0.0.0.0:7
 go run ./go/main.go examples/*.ttl
 ```
 
-`queries/gate.rq` restates the SHACL shapes in SPARQL. If you change one, change the other; the tests compare them.
+`queries/proposal.rq` rejects a request that tries to register its own asset. `queries/gate.rq` restates the SHACL shapes in SPARQL. If you change one, change the other; the tests compare them.
 
 ## What's inside
 
