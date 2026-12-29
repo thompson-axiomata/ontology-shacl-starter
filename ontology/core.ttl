@@ -6,10 +6,13 @@
 @prefix bfo:     <http://purl.obolibrary.org/obo/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix prov:    <http://www.w3.org/ns/prov#> .
-@prefix ax:      <https://thompsonaxiomata.com/ns/starter#> .
+@prefix ax:      <https://w3id.org/thompson-axiomata/starter#> .
 
-<https://thompsonaxiomata.com/ns/starter>
+<https://w3id.org/thompson-axiomata/starter>
     a owl:Ontology ;
+    owl:versionInfo "1.0.0" ;
+    owl:versionIRI <https://w3id.org/thompson-axiomata/starter/1.0.0> ;
+    dcterms:replaces <https://thompsonaxiomata.com/ns/starter> ;
     rdfs:label "Axiomata Open Operational Ontology Starter" ;
     dcterms:creator "Brent Alexander Thompson" ;
     dcterms:publisher "Thompson Axiomata LLC" ;

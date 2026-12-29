@@ -2,7 +2,7 @@
 @prefix sh:      <http://www.w3.org/ns/shacl#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix ax:      <https://thompsonaxiomata.com/ns/starter#> .
+@prefix ax:      <https://w3id.org/thompson-axiomata/starter#> .
 
 # Closed-world SHACL gate: every AI-proposed ActionRequest must conform before graph mutation.
 ax:ActionRequestGateShape
