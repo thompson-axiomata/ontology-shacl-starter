@@ -1,4 +1,4 @@
-<!-- Copyright © 2026 Thompson Axiomata LLC — Brent Alexander Thompson. All rights reserved. -->
+<!-- Copyright © 2026 Thompson Axiomata LLC — Brent Alexander Thompson. MIT License. -->
 <p align="center"><img src=".github/brand-mark.svg" width="72" alt="Thompson Axiomata"></p>
 
 # Ontology + SHACL + MCP Starter
@@ -32,7 +32,7 @@ Component, sequence and class diagrams: **[docs/ARCHITECTURE.md](docs/ARCHITECTU
 ```bash
 uv sync
 uv run python -m src.demo     # the run shown above
-uv run pytest                 # 3 regression tests
+uv run pytest                 # 5 regression tests
 ```
 
 ## What's inside

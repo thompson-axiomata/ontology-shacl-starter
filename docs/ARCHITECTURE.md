@@ -29,7 +29,7 @@ sequenceDiagram
     Agent->>Tool: request_id, asset, risk, approver, evidence
     Tool->>Tool: Pydantic type and pattern checks
     Tool->>Gate: candidate Turtle
-    Gate->>SHACL: core.ttl + candidate vs action_gate.ttl (RDFS inference)
+    Gate->>SHACL: core.ttl + candidate vs action_gate.ttl
     SHACL-->>Gate: conforms, results graph
     Gate-->>Agent: GateResult(conforms, violations[])
 ```
