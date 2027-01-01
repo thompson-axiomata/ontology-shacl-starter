@@ -40,7 +40,7 @@ Component, sequence and class diagrams: **[docs/ARCHITECTURE.md](docs/ARCHITECTU
 | | |
 |---|---|
 | **Documentation** | [Term reference with embedded WebVOWL](https://thompson-axiomata.github.io/ontology-shacl-starter/) · 3 classes, 5 properties |
-| **Persistent IRI** | <https://thompsonaxiomata.com/ns/starter> (Thompson Axiomata namespace) |
+| **Persistent IRI** | <https://w3id.org/thompson-axiomata/starter> |
 | **Atlas record** | <https://thompsonaxiomata.com/atlas/record/starter/> |
 | **License** | [MIT](https://github.com/thompson-axiomata/ontology-shacl-starter/blob/HEAD/LICENSE) |
 
