@@ -1,4 +1,4 @@
-# Copyright © 2026 Thompson Axiomata LLC — Brent Alexander Thompson. All rights reserved.
+# Copyright © 2026 Thompson Axiomata LLC — Brent Alexander Thompson. MIT License.
 @prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
@@ -6,14 +6,18 @@
 @prefix bfo:     <http://purl.obolibrary.org/obo/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix prov:    <http://www.w3.org/ns/prov#> .
-@prefix ax:      <https://thompsonaxiomata.com/ns/starter#> .
+@prefix ax:      <https://w3id.org/thompson-axiomata/starter#> .
 
-<https://thompsonaxiomata.com/ns/starter>
+<https://w3id.org/thompson-axiomata/starter>
     a owl:Ontology ;
+    owl:versionInfo "1.0.0" ;
+    owl:versionIRI <https://w3id.org/thompson-axiomata/starter/1.0.0> ;
+    dcterms:replaces <https://thompsonaxiomata.com/ns/starter> ;
     rdfs:label "Axiomata Open Operational Ontology Starter" ;
     dcterms:creator "Brent Alexander Thompson" ;
     dcterms:publisher "Thompson Axiomata LLC" ;
-    dcterms:rights "Copyright © 2026 Thompson Axiomata LLC — Brent Alexander Thompson. All rights reserved." ;
+    dcterms:rights "Copyright © 2026 Thompson Axiomata LLC — Brent Alexander Thompson" ;
+    dcterms:license <https://spdx.org/licenses/MIT> ;
     rdfs:comment "BFO 2020-aligned operational starter separating Continuants (Assets, Agents) from Occurrents (Inspections, Governed Actions)." .
 
 # Upper alignment anchors (BFO 2020 / ISO/IEC 21838-2)
