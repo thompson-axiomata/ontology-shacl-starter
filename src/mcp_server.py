@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 from rdflib import Graph, Literal, Namespace, RDF, XSD
 from src.gate import GateResult, list_registered_assets, validate_candidate_turtle
 
-AX = Namespace("https://thompsonaxiomata.com/ns/starter#")
+AX = Namespace("https://w3id.org/thompson-axiomata/starter#")
 
 
 class ProposeActionInput(BaseModel):

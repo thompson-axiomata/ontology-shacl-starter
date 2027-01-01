@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 from pyshacl import validate
 from rdflib import RDF, Graph, Namespace
 
-AX = Namespace("https://thompsonaxiomata.com/ns/starter#")
+AX = Namespace("https://w3id.org/thompson-axiomata/starter#")
 
 KIT_ROOT = Path(__file__).resolve().parent.parent
 ONTOLOGY_PATH = KIT_ROOT / "ontology" / "core.ttl"
@@ -59,7 +59,7 @@ def list_registered_assets() -> list[dict[str, str]]:
     g.parse(ONTOLOGY_PATH, format="turtle")
     q = """
     PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-    PREFIX ax:   <https://thompsonaxiomata.com/ns/starter#>
+    PREFIX ax:   <https://w3id.org/thompson-axiomata/starter#>
     SELECT ?asset ?id ?label WHERE {
       ?asset a ax:OperationalAsset ;
              ax:assetId ?id ;

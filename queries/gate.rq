@@ -2,7 +2,7 @@
 # The rules in shapes/action_gate.ttl as SPARQL, for stores without SHACL. Run proposal.rq first. No rows means the request passes.
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX ax: <https://thompsonaxiomata.com/ns/starter#>
+PREFIX ax: <https://w3id.org/thompson-axiomata/starter#>
 SELECT DISTINCT ?message WHERE {
   ?r a ax:ActionRequest .
   BIND(EXISTS { ?r ax:targetsAsset ?t } AS ?hasTarget)

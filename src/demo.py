@@ -21,7 +21,7 @@ def main() -> None:
 
     bad_ttl = """
     @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-    @prefix ax:  <https://thompsonaxiomata.com/ns/starter#> .
+    @prefix ax:  <https://w3id.org/thompson-axiomata/starter#> .
     ax:Action_Bad a ax:ActionRequest ;
         ax:targetsAsset ax:Substation_TX_04 ;
         ax:riskScore "1.8"^^xsd:decimal .
