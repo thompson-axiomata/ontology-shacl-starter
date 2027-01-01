@@ -15,7 +15,7 @@ def test_list_registered_assets() -> None:
 def test_valid_action_request_passes_shacl_gate() -> None:
     ttl = """
     @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-    @prefix ax:  <https://thompsonaxiomata.com/ns/starter#> .
+    @prefix ax:  <https://w3id.org/thompson-axiomata/starter#> .
 
     ax:Action_001 a ax:ActionRequest ;
         ax:targetsAsset ax:Substation_TX_04 ;
@@ -31,7 +31,7 @@ def test_valid_action_request_passes_shacl_gate() -> None:
 def test_unapproved_or_out_of_bounds_action_is_quarantined() -> None:
     bad_ttl = """
     @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-    @prefix ax:  <https://thompsonaxiomata.com/ns/starter#> .
+    @prefix ax:  <https://w3id.org/thompson-axiomata/starter#> .
 
     ax:Action_Bad a ax:ActionRequest ;
         ax:targetsAsset ax:Substation_TX_04 ;
@@ -89,7 +89,7 @@ def test_mcp_tool_blocks_turtle_literal_injection() -> None:
 def test_unregistered_or_self_registered_asset_is_quarantined() -> None:
     action = """
     @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-    @prefix ax:  <https://thompsonaxiomata.com/ns/starter#> .
+    @prefix ax:  <https://w3id.org/thompson-axiomata/starter#> .
 
     ax:Action_Ghost a ax:ActionRequest ;
         ax:targetsAsset ax:Ghost_Asset ;
